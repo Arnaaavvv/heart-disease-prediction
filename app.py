@@ -82,6 +82,43 @@ if model is not None:
             "Slope of Peak Exercise ST", ["Up", "Flat", "Down"]
         )
 
+        st.markdown("<br>", unsafe_allow_html=True)
+
+        age_groups  = ['18–44', '45–54', '55–64', '65–74', '75+']
+        prevalence  = [1.0,      3.6,     9.0,     14.3,    24.2]
+
+        fig_age = go.Figure()
+        fig_age.add_trace(go.Scatter(
+            x=age_groups,
+            y=prevalence,
+            mode='lines+markers',
+            line=dict(color='#e74c3c', width=3),
+            marker=dict(size=8, color='#e74c3c', line=dict(color='white', width=2)),
+            fill='tozeroy',
+            fillcolor='rgba(231,76,60,0.15)',
+            name='Prevalence %'
+        ))
+        fig_age.update_layout(
+            title=dict(text='Heart Disease Risk by Age (Real-World)', font=dict(size=13)),
+            xaxis_title='Age Group',
+            yaxis_title='Prevalence (%)',
+            height=310,
+            paper_bgcolor='rgba(0,0,0,0)',
+            plot_bgcolor='rgba(0,0,0,0)',
+            font=dict(color='white', size=11),
+            margin=dict(t=50, b=40, l=45, r=20),
+            xaxis=dict(gridcolor='#2a2a2a'),
+            yaxis=dict(gridcolor='#2a2a2a', ticksuffix='%'),
+            showlegend=False,
+            annotations=[dict(
+                x=0.5, y=-0.28,
+                xref='paper', yref='paper',
+                showarrow=False,
+                font=dict(size=9, color='#555')
+            )]
+        )
+        st.plotly_chart(fig_age, use_container_width=True)
+
     st.markdown("----")
 
     if st.button("Predict Heart Disease"):
