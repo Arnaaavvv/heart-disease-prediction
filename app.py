@@ -42,7 +42,7 @@ def loadModel():
 model = loadModel()
 
 st.title("Heart Disease Prediction")
-st.markdown("Predict the risk of heart disease by entering the details")
+st.markdown("Fill the clinical details and instantly predict the heart disease risk")
 st.markdown("----")
 
 if model is not None:
