@@ -96,6 +96,7 @@ streamlit run app.py
 - **Instant prediction** : Logistic Regression pipeline runs on button click and returns a result 
 - **Confidence & risk level** : Displays prediction confidence percentage and a Low / Medium / High risk label based on probability thresholds
 - **Probability chart** : Plotly bar chart showing the model's predicted probability for both Healthy and Disease classes
+- **Age vs Heart Disease chart** : Real-world prevalence line chart (CDC / NHIS 2019–2020) showing how heart disease risk increases with age, displayed in the form alongside the input fields
 
 ---
 
